@@ -1,6 +1,6 @@
-__pycache__/
-*.pyc
+mlflow.db
+models/
 .venv/
-.env
-mlruns/
-.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+*.pyc
