@@ -1,62 +1,59 @@
-# MP295 findings --- fill in every value, keep every key.
-# The marking tool reads this file. Write null only where the comment says so.
-# Use the exact column names and group values from your data files.
 
-group_id: "G060"          # your group id, e.g. "G042"
+# MP295 findings
+
+group_id: "G060"
 problem_id: "MP295"
 
 data_issues:
-  # For each of the 7 kinds: present: true or false.
-  # If present is false, leave the other values as null.
   leaking_column:
-    present: true 
-    column: "final_price_from_rc_transfer"           # the column that must not be used as a feature
+    present: true
+    column: "final_price_from_rc_transfer"
   unit_mixup:
     present: true
-    column: "age_years"          # the column recorded in a different unit
-    group_value: "Central"     # the value of city_zone whose rows are affected
-    factor: 12           # wrong value = right value x factor
+    column: "age_years"
+    group_value: "Central"
+    factor: 12
   sentinel_value:
     present: false
     column: null
-    value: null            # the special number typed instead of a blank
-    count: 0            # how many rows have it
+    value: null
+    count: 0
   duplicate_rows:
     present: false
-    count: 0            # number of EXTRA copies (rows you would delete)
+    count: 0
   stuck_sensor:
     present: false
     column: null
-    start_date: null       # first date with the stuck value, YYYY-MM-DD
-    end_date: null         # last date with the stuck value, YYYY-MM-DD
+    start_date: null
+    end_date: null
   target_typos:
     present: false
-    count: 0         # rows whose target was typed 10 times too big
+    count: 0
   spelling_variants:
     present: true
     column: "brand_tier"
-    true_levels: "mid , premium, budget"    # how many real categories there are after cleaning
+    true_levels: "mid , premium, budget"
 
 tracking:
-  experiment_name: null
-  best_run_id: null        # the MLflow run id of your v1 model
-  registered_model_name: null
-  champion_version: null
+  experiment_name: "mp295-bike-price"
+  best_run_id: "a92c734b7d9e408b9d9cfae7c10ff61d"
+  registered_model_name: "BikePriceModel"
+  champion_version: 1
 
 monitoring:
-  psi:                     # cleaned train.csv vs later.csv, 10 bins
-    age_years: null
-    km_driven: null
-    engine_cc: null
-    owners: null
-    service_records: null
-    accidents: null
-  most_drifted_feature: null
-  mae_by_group:            # v1 on later.csv, per value of city_zone
-    'North': null
-    'South': null
-    'Central': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+  psi:
+    age_years: 0.3942
+    km_driven: 0.0488
+    engine_cc: 0.0304
+    owners: 0.0016
+    service_records: 3.3624
+    accidents: 0.0047
+  most_drifted_feature: "service_records"
+  mae_by_group:
+    'North': 53.4652
+    'South': 17.3496
+    'Central': 18.1411
+  worst_served_group: "North"
+  mae_v1_on_check: 31.9910
+  mae_v2_on_check: 15.9753
+  decision: "promote"
