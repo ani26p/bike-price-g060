@@ -28,7 +28,7 @@ FEATURES = [
     "city_zone",
 ]
 
-V1_RUN_ID = "af541dcb1eb54672845f3f3d120f8065"
+V1_RUN_ID = "a92c734b7d9e408b9d9cfae7c10ff61d"
 
 
 def clean(df):
@@ -97,7 +97,7 @@ def main():
         mlflow.log_metric("mae_improvement_pct", improvement_pct)
         mlflow.log_metric("v2_qualifies_for_promotion", int(qualifies))
 
-        mlflow.sklearn.log_model(v2, artifact_path="model")
+        mlflow.sklearn.log_model( v2,artifact_path="model",skops_trusted_types=["numpy.dtype","sklearn.tree._tree.Tree"])
 
         print("V2 MLflow run ID:", run.info.run_id)
 
